@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-black: #050505;
+  --color-card-dark: #0F0F12;
+  --color-field-dark: #16161C;
+  --color-brand-blue: #1C64F2;
+  --color-brand-glow: #3B82F6;
+  
+  --animate-orbit-cw: spin-clockwise 25s linear infinite;
+  --animate-orbit-ccw: spin-counterclockwise 25s linear infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+}
+
+@keyframes spin-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-counterclockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.45), inset 0 0 15px rgba(59, 130, 246, 0.25);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 45px rgba(59, 130, 246, 0.85), inset 0 0 25px rgba(59, 130, 246, 0.5);
+    border-color: rgba(96, 165, 250, 0.8);
+  }
+}
+
+/* Custom scrollbar matching dark & light aesthetics */
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+.theme-light ::-webkit-scrollbar-thumb {
+  background: #E4E4E7;
+  border-radius: 9999px;
+}
+.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: #D4D4D8;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Base custom styles with transition triggers */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #030303;
+  color: #E4E4E7;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* Glassmorphism helpers - Dark Mode */
+.glass-panel {
+  background: rgba(15, 15, 18, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(22, 22, 28, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-input {
+  background: rgba(22, 22, 28, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input:focus {
+  background: rgba(22, 22, 28, 0.85);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+  outline: none;
+}
+
+/* Glassmorphism helpers - Light Mode */
+.light-glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.light-glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+}
+
+.light-glass-input {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-glass-input:focus {
+  background: #FFFFFF;
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.12);
+  outline: none;
+}
+
+/* Premium blue glow accents */
+.blue-glow-sm {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.blue-glow-md {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+}
+
+.blue-glow-lg {
+  box-shadow: 0 0 45px rgba(59, 130, 246, 0.5);
+}
+
+/* Smooth Transitions for Theme Swapping */
+.theme-transition {
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom styles to hide default scrollbars on mobile lists */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
